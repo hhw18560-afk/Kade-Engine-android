@@ -17,7 +17,10 @@ class HealthIcon extends FlxSprite
 
 		antialiasing = true;
 		animation.add('bf', [0, 1], 0, false, isPlayer);
-		animation.add('bf-car', [0, 1], 0, false, isPlayer);
+		animation.add('bfg', [0, 1], 0, false, isPlayer);
+		animation.add('impostor', [24, 25], 0, false, isPlayer);
+		animation.add('impostor2', [24, 25], 0, false, isPlayer);
+		animation.add('ggf', [0, 1], 0, false, isPlayer);
 		animation.add('bf-christmas', [0, 1], 0, false, isPlayer);
 		animation.add('bf-pixel', [21, 21], 0, false, isPlayer);
 		animation.add('spooky', [2, 3], 0, false, isPlayer);
@@ -55,4 +58,4 @@ class HealthIcon extends FlxSprite
 		if (sprTracker != null)
 			setPosition(sprTracker.x + sprTracker.width + 10, sprTracker.y - 30);
 	}
-}
+		}
