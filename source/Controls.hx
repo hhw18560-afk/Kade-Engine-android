@@ -291,7 +291,7 @@ class Controls extends FlxActionSet
 	}
 
 
-	public function removeFlxInput(Tinputs) {
+	public function removeFlxInput(Tinputs:Array<Dynamic>) {
 		for (action in this.digitalActions)
 		{
 			var i = action.inputs.length;
