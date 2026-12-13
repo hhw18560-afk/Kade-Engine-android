@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '8'
+          java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -53,10 +53,13 @@ jobs:
 
       - name: Build Android APK
         run: |
-         export ANDROID_SDK=/usr/local/lib/android/sdk
-         export ANDROID_NDK_ROOT=$(find /usr/local /home/runner -maxdepth 5 -type d -name "21.*" 2>/dev/null | head -n 1)
-         haxelib run lime setup android -y --sdk=$ANDROID_SDK --ndk=$ANDROID_NDK_ROOT
-         haxelib run lime build android -release
+          sudo apt-get update && sudo apt-get install -y openjdk-8-jdk
+          export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH
+          export ANDROID_SDK=/usr/local/lib/android/sdk
+          export ANDROID_NDK_ROOT=$(find /usr/local /home/runner -maxdepth 5 -type d -name "21.*" 2>/dev/null | head -n 1)
+          haxelib run lime setup android -y --sdk=$ANDROID_SDK --ndk=$ANDROID_NDK_ROOT
+          haxelib run lime build android -release
 
 
       - name: Upload APK Artifact
