@@ -46,7 +46,10 @@ jobs:
           haxelib git polymod https://github.com/larsiusprime/polymod
           haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc
           haxelib run lime setup -y
-          haxelib run lime setup android -y --sdk=$ANDROID_SDK_ROOT --ndk=$ANDROID_NDK_ROOT
+          export ANDROID_SDK=/usr/local/lib/android/sdk
+          export ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.4.7075529
+          haxelib run lime setup android -y --sdk=$ANDROID_SDK --ndk=$ANDROID_NDK_ROOT
+
 
       - name: Build Android APK
         run: |
