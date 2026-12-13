@@ -45,6 +45,38 @@ class Character extends FlxSprite
 				animation.addByIndices('hairBlow', "GF Dancing Beat Hair blowing", [0, 1, 2, 3], "", 24);
 				animation.addByIndices('hairFall', "GF Dancing Beat Hair Landing", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "", 24, false);
 				animation.addByPrefix('scared', 'GF FEAR', 24);
+				animation.addByPrefix('dead', 'gf DIES', 24, false);
+
+				addOffset('cheer');
+				addOffset('sad', -2, -2);
+				addOffset('danceLeft', 0, -9);
+				addOffset('danceRight', 0, -9);
+
+				addOffset("singUP", 0, 4);
+				addOffset("singRIGHT", 0, -20);
+				addOffset("singLEFT", 0, -19);
+				addOffset("singDOWN", 0, -20);
+				addOffset('hairBlow', 45, -8);
+				addOffset('hairFall', 0, -9);
+
+				addOffset('scared', -2, -17);
+
+				playAnim('danceRight');
+				
+			case 'ggf':
+				tex = Paths.getSparrowAtlas('characters/ggf');
+				frames = tex;
+				animation.addByPrefix('cheer', 'GF Cheer', 24, true);
+				animation.addByPrefix('singLEFT', 'GF left note', 24, false);
+				animation.addByPrefix('singRIGHT', 'GF Right Note', 24, false);
+				animation.addByPrefix('singUP', 'GF Up Note', 24, false);
+				animation.addByPrefix('singDOWN', 'GF Down Note', 24, false);
+				animation.addByIndices('sad', 'gf sad', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "", 24, false);
+				animation.addByIndices('danceLeft', 'GF Dancing Beat', [30, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "", 24, false);
+				animation.addByIndices('danceRight', 'GF Dancing Beat', [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "", 24, false);
+				animation.addByIndices('hairBlow', "GF Dancing Beat Hair blowing", [0, 1, 2, 3], "", 24);
+				animation.addByIndices('hairFall', "GF Dancing Beat Hair Landing", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "", 24, false);
+				animation.addByPrefix('scared', 'GF FEAR', 24);
 
 				addOffset('cheer');
 				addOffset('sad', -2, -2);
@@ -124,7 +156,7 @@ class Character extends FlxSprite
 
 			case 'dad':
 				// DAD ANIMATION LOADING CODE
-				tex = Paths.getSparrowAtlas('characters/DADDY_DEAREST', 'shared');
+				tex = Paths.getSparrowAtlas('characters/DADDY_DEAREST');
 				frames = tex;
 				animation.addByPrefix('idle', 'Dad idle dance', 24);
 				animation.addByPrefix('singUP', 'Dad Sing Note UP', 24);
@@ -139,6 +171,47 @@ class Character extends FlxSprite
 				addOffset("singDOWN", 0, -30);
 
 				playAnim('idle');
+
+			case 'impostor':
+				// Water Vapor#0180 dm him and ask for a special surprise
+				tex = Paths.getSparrowAtlas('characters/impostor');
+				frames = tex;
+				animation.addByPrefix('idle', 'impostor idle', 12);
+				animation.addByPrefix('singUP', 'impostor up', 12);
+				animation.addByPrefix('singRIGHT', 'impostor right', 12);
+				animation.addByPrefix('singDOWN', 'impostor down', 12);
+				animation.addByPrefix('singLEFT', 'impostor left', 12);
+				animation.addByPrefix('shoot1', 'impostor shoot 1', 24);
+				animation.addByPrefix('shoot2', 'impostor shoot 2', 24);
+
+				addOffset('idle');
+				addOffset("singUP", -84, 0);
+				addOffset("singRIGHT", -61, -20);
+				addOffset("singLEFT", 91, -12);
+				addOffset("singDOWN", -36, -65);
+				addOffset("shoot1", -54, 75);
+				addOffset("shoot2", -27, 124);
+
+				playAnim('idle');
+
+			case 'impostor2':
+				// Water Vapor#0180 is the impostor
+				tex = Paths.getSparrowAtlas('characters/impostor2');
+				frames = tex;
+				animation.addByPrefix('idle', 'impostor idle', 12);
+				animation.addByPrefix('singUP', 'impostor up', 12);
+				animation.addByPrefix('singRIGHT', 'impostor right', 12);
+				animation.addByPrefix('singDOWN', 'impostor down', 12);
+				animation.addByPrefix('singLEFT', 'impostor left', 12);
+
+				addOffset('idle');
+				addOffset("singUP", -84, 0);
+				addOffset("singRIGHT", -61, -20);
+				addOffset("singLEFT", 91, -12);
+				addOffset("singDOWN", -36, -65);
+
+				playAnim('idle');
+
 			case 'spooky':
 				tex = Paths.getSparrowAtlas('characters/spooky_kids_assets');
 				frames = tex;
@@ -267,11 +340,51 @@ class Character extends FlxSprite
 				flipX = true;
 
 			case 'bf':
-				var tex = Paths.getSparrowAtlas('characters/BOYFRIEND', 'shared');
+				var tex = Paths.getSparrowAtlas('characters/BOYFRIEND');
 				frames = tex;
+				animation.addByPrefix('idle', 'BF idle dance', 24, false);
+				animation.addByPrefix('singUP', 'BF NOTE UP0', 24, false);
+				animation.addByPrefix('singLEFT', 'BF NOTE LEFT0', 24, false);
+				animation.addByPrefix('singRIGHT', 'BF NOTE RIGHT0', 24, false);
+				animation.addByPrefix('singDOWN', 'BF NOTE DOWN0', 24, false);
+				animation.addByPrefix('singUPmiss', 'BF NOTE UP MISS', 24, false);
+				animation.addByPrefix('singLEFTmiss', 'BF NOTE LEFT MISS', 24, false);
+				animation.addByPrefix('singRIGHTmiss', 'BF NOTE RIGHT MISS', 24, false);
+				animation.addByPrefix('singDOWNmiss', 'BF NOTE DOWN MISS', 24, false);
+				animation.addByPrefix('hey', 'BF HEY', 24, false);
 
-				trace(tex.frames.length);
+				animation.addByPrefix('firstDeath', "BF dies", 24, false);
+				animation.addByPrefix('deathLoop', "BF Dead Loop", 24, true);
+				animation.addByPrefix('deathConfirm', "BF Dead confirm", 24, false);
 
+				animation.addByPrefix('scared', 'BF idle shaking', 24);
+				animation.addByPrefix('scaredamong', 'bf among scared', 24, false);
+				animation.addByPrefix('deadamong', 'bf among die', 24, false);
+
+				addOffset('idle', -5);
+				addOffset("singUP", -29, 27);
+				addOffset("singRIGHT", -38, -7);
+				addOffset("singLEFT", 12, -6);
+				addOffset("singDOWN", -10, -50);
+				addOffset("singUPmiss", -29, 27);
+				addOffset("singRIGHTmiss", -30, 21);
+				addOffset("singLEFTmiss", 12, 24);
+				addOffset("singDOWNmiss", -11, -19);
+				addOffset("hey", 7, 4);
+				addOffset('firstDeath', 37, 11);
+				addOffset('deathLoop', 37, 5);
+				addOffset('deathConfirm', 37, 69);
+				addOffset('scared', -4);
+				addOffset('scaredamong', 60, 0);
+				addOffset('deadamong', 118, 17);
+
+				playAnim('idle');
+
+				flipX = true;
+
+			case 'bfg':
+				var tex = Paths.getSparrowAtlas('characters/bfghost');
+				frames = tex;
 				animation.addByPrefix('idle', 'BF idle dance', 24, false);
 				animation.addByPrefix('singUP', 'BF NOTE UP0', 24, false);
 				animation.addByPrefix('singLEFT', 'BF NOTE LEFT0', 24, false);
@@ -336,6 +449,7 @@ class Character extends FlxSprite
 				playAnim('idle');
 
 				flipX = true;
+				
 			case 'bf-car':
 				var tex = Paths.getSparrowAtlas('characters/bfCar');
 				frames = tex;
@@ -540,7 +654,6 @@ class Character extends FlxSprite
 				dadVar = 6.1;
 			if (holdTimer >= Conductor.stepCrochet * dadVar * 0.001)
 			{
-				trace('dance');
 				dance();
 				holdTimer = 0;
 			}
@@ -568,6 +681,17 @@ class Character extends FlxSprite
 			switch (curCharacter)
 			{
 				case 'gf':
+					if (!animation.curAnim.name.startsWith('hair'))
+					{
+						danced = !danced;
+
+						if (danced)
+							playAnim('danceRight');
+						else
+							playAnim('danceLeft');
+					}
+
+				case 'ggf':
 					if (!animation.curAnim.name.startsWith('hair'))
 					{
 						danced = !danced;
@@ -657,4 +781,4 @@ class Character extends FlxSprite
 	{
 		animOffsets[name] = [x, y];
 	}
-}
+		}
