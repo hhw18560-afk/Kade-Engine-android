@@ -42,7 +42,7 @@ jobs:
           haxelib install actuate 1.8.9
           haxelib git extension-webm https://github.com/ThatRozebudDude/extension-webm
           haxelib git linc_luajit https://github.com/superpowers04/linc_luajit
-          haxelib git faxe https://github.com/uhhhh/faxe
+          haxelib git faxe https://github.com/uhrobots/faxe
           haxelib git polymod https://github.com/larsiusprime/polymod
           haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc
           haxelib run lime setup -y
